@@ -53,8 +53,8 @@ async def create_user2(request: Request,username:str=Form(), password:str=Form()
     new_user = User(username = username, email= email, is_admin=is_admin)
     new_user.set_password(raw_password=password)
     session.add(new_user)
-    await session.commit()
-    await session.refresh(new_user)
+    session.commit()
+    session.refresh(new_user)
     return templates.TemplateResponse('register.html',{'request':request,'message':'ви успішно створили акаунт!'})
 
 @app.get("/login")
@@ -116,7 +116,7 @@ async def add_problem2(request: Request, title:str=Form(), description:str=Form(
         image_url=img_path
     )
     session.add(new_problem)
-    await session.commit()
-    await session.refresh(new_problem)
+    session.commit()
+    session.refresh(new_problem)
     return templates.TemplateResponse('add_problem.html', {'request': request,'message':f'Проблема: "{title}" записана!'})
 
