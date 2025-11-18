@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" id="signUpForm">
+    <input type="text" name="username" placeholder="username">
+    <input type="email" name="email" placeholder="email">
+    <input type="password" name="password" id="password" placeholder="password">
+    <input type="password" id="repeatPassword" placeholder="Repeat password">
+    <p id="message"></p>
+    <label>
+        <input type="radio" name="role" value="user" checked> Користувач
+    </label>
+    <label>
+        <input type="radio" name="role" value="admin"> Адміністратор
+    </label>
+
+    <button type="submit">Зареєструватися</button>
+</form>
+<h3>{{message}}</h3>
+<script>
+    document.getElementById('signUpForm').addEventListener('submit', function (event){
+        event.preventDefault()
+        const password = document.getElementById('password').value;
+        const repeatPassword = document.getElementById('repeatPassword').value;
+        const message =  document.getElementById('message');
+        if(password != repeatPassword){
+             document.getElementById('message').textContent = "Паролі не співпадають!";
+        } else {
+            message.textContent = "";
+            this.submit(); 
+        }
+
+    })
+</script>
+</body>
+</html>
