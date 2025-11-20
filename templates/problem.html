@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі заявки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h4 {
+            color: #6b4e3d;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #4b3b2f;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+
+        button {
+            padding: 12px 24px;
+            background-color: #b2e693;
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #86e929;
+        }
+
+        h5 {
+            margin-top: 20px;
+            color: #4b3b2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <form method="post">
+            <h4>{{ problem.title }}</h4>
+            <input type="hidden" name="id" value="{{ problem.id }}">
+            <p>{{ problem.description }}</p>
+            {% if problem.image_url %}
+                <img src="/static/{{ problem.image_url }}" alt="Фото проблеми">
+            {% endif %}
+            <button type="submit">Взяти в роботу</button>
+        </form>
+        {% if message %}
+            <h5>{{ message }}</h5>
+        {% endif %}
+    </div>
+</body>
+</html>

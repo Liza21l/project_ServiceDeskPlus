@@ -70,7 +70,7 @@ class ServiceRecord(Base):
     id = Column(Integer, primary_key=True)
     work_done = Column(String(1000))
     date_completed = Column(DateTime(timezone=True), server_default=func.now())
-    parts_used = Column(String(1000), nullable=True)  # можеш пізніше зробити окрему таблицю
+    parts_used = Column(String(1000), nullable=True)  
     warranty_info = Column(String(1000))
 
     problem_id = Column(Integer, ForeignKey("problems.id"))

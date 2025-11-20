@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ServiceDeskPlus — Онлайн ремонт техніки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            color: #4b3b2f;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #8c6844;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #8c6844;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #5c4632;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #6b4e3d;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero .cta-buttons a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 24px;
+            background-color: #a67c52;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero .cta-buttons a:hover {
+            background-color: #8c6844;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #7a6a5a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ServiceDeskPlus</h1>
+        <nav>
+            {% if not user %}
+                    <a href="/register">Реєстрація</a>
+                    <a href="/login">Увійти</a>
+                {%else %}
+                    <form method="post" action="/logout" style="display:inline;">
+                        <button type="submit" style="background:none;border:none;color:#a67c52;cursor:pointer;">Вийти</button>
+                    </form>
+            {% endif %}
+            {%if role == 'admin'%}
+                <a href="/all_admin_problems">Всі адмін заявки </a>
+                <a href="/admin_problems">Мої незакриті заявки</a>
+            {% endif %}
+            <a href="/add_my_problem">Нова заявка</a>
+            <a href="/my_all_problems">Мої заявки </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Онлайн-сервіс для ремонту техніки</h2>
+        <p>
+            Надсилайте заявки на ремонт вашої техніки онлайн — швидко, зручно та без черг.
+            Додавайте опис проблеми та фото. Адміністратори оброблять вашу заявку, нададуть відповідь
+            та надішлють підтвердження після усунення несправності.
+        </p>
+        <div class="cta-buttons">
+            <a href="/add_my_problem">Подати заявку</a>
+            <a href="/login">Увійти</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 ServiceDeskPlus. Всі права захищено.
+    </footer>
+</body>
+</html>

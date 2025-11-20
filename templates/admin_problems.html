@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої незакриті запити</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #6b4e3d;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            margin-top: 0;
+            color: #4b3b2f;
+        }
+
+        p {
+            color: #5a4a3a;
+            margin-bottom: 8px;
+        }
+
+        small {
+            display: block;
+            margin-bottom: 12px;
+            color: #7a6a58;
+        }
+
+        form {
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #a67c52;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8c6844;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Мої незакриті запити</h2>
+        {% for i in problems %}
+        <div class="card">
+            <h4>{{ i.title }}</h4>
+            <p>{{ i.description }}</p>
+            <small>Створено: {{ i.date_created }}</small>
+
+            <form action="/add_answer" method="get">
+                <input type="hidden" name="problem_id" value="{{ i.id }}">
+                <button type="submit">Додати відповідь</button>
+            </form>
+
+            <form action="/close_problem" method="post">
+                <input type="hidden" name="problem_id" value="{{ i.id }}">
+                <button type="submit">Закрити проблему</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

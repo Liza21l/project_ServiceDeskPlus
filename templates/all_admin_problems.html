@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Актуальні запити</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #6b4e3d;
+        }
+
+        .problem-list {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .problem-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-left: 6px solid #a67c52;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .problem-card:hover {
+            transform: scale(1.01);
+        }
+
+        .problem-card h4 {
+            margin: 0 0 8px;
+            color: #4b3b2f;
+        }
+
+        .problem-card small {
+            color: #7a6a5a;
+        }
+
+        .problem-card form {
+            margin-top: 12px;
+        }
+
+        .problem-card button {
+            padding: 10px 20px;
+            background-color: #a67c52;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .problem-card button:hover {
+            background-color: #8c6844;
+        }
+    </style>
+</head>
+<body>
+    <h2>Актуальні запити:</h2>
+    <div class="problem-list">
+        {% for i in problems %}
+            <div class="problem-card">
+                <h4>{{ i.title }}</h4>
+                <small>{{ i.date_created }}</small>
+                <form action="/problem" method="get">
+                    <input type="hidden" name="problem_id" value="{{ i.id }}">
+                    <button type="submit">Переглянути</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

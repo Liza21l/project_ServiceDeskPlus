@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої заявки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #4b3b2f;
+        }
+
+        p {
+            color: #5a4a3a;
+            margin-bottom: 8px;
+        }
+
+        small {
+            display: block;
+            margin-bottom: 12px;
+            color: #7a6a58;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #8c6844;
+            margin-bottom: 12px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #a67c52;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #8c6844;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% for i in problems %}
+        <div class="card">
+            <h3>{{ i.title }}</h3>
+            <p>{{ i.description }}</p>
+            <small>Створено: {{ i.date_created }}</small>
+            <p class="status">Статус: {{ i.status }}</p>
+
+            {% if i.status == 'Завершено' %}
+                <a href="/service_record?id={{ i.id }}">Талон обслуговування</a>
+            {% elif 'Є відповідь' in i.status %}
+                <a href="/check_message?id={{ i.id }}">Перевірити повідомлення</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

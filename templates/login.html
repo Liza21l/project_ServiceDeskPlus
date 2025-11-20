@@ -1,17 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Вхід</title>
+    <style>
+        /* 🔮 Анімований градієнт */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        h2 {
+            color: #a67c52;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #d6c2a8;
+            border-radius: 8px;
+            background-color: #fdfaf6;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #a67c52;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8c6844;
+        }
+
+        .error-message {
+            color: #b94a48;
+            background-color: #f2dede;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body>
-{%if error%}
-<h2>{{error}}</h2>
-{%endif%}
-<form method="post">
-    <input type="text" name="username" placeholder="username">
-    <input type="password" name="password" placeholder="password">
-    <button type="submit">Увійти</button>
-</form>
+    <div class="login-container">
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+        <h2>Вхід до системи</h2>
+        <form method="post">
+            <input type="text" name="username" placeholder="Ім’я користувача">
+            <input type="password" name="password" placeholder="Пароль">
+            <button type="submit">Увійти</button>
+        </form>
+    </div>
 </body>
 </html>

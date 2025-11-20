@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Відповідь адміністратора</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #6b4e3d;
+            margin-top: 0;
+        }
+
+        p {
+            color: #5a4a3a;
+            margin-bottom: 12px;
+        }
+
+        small {
+            display: block;
+            color: #7a6a58;
+            margin-bottom: 12px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #8c6844;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Проблема: {{ problem.title }}</h2>
+            <p>{{ problem.description }}</p>
+            {% if problem.image_url %}
+                <img src="/static/{{ problem.image_url }}" alt="Зображення проблеми">
+            {% endif %}
+            <small>Створено: {{ problem.date_created }}</small>
+            <p class="status">Статус: {{ problem.status }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Відповідь адміністратора</h2>
+            <p>{{ answer.message }}</p>
+            <small>Дата відповіді: {{ answer.date_responded }}</small>
+        </div>
+    </div>
+</body>
+</html>

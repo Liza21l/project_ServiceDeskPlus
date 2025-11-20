@@ -1,40 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<form method="post" id="signUpForm">
-    <input type="text" name="username" placeholder="username">
-    <input type="email" name="email" placeholder="email">
-    <input type="password" name="password" id="password" placeholder="password">
-    <input type="password" id="repeatPassword" placeholder="Repeat password">
-    <p id="message"></p>
-    <label>
-        <input type="radio" name="role" value="user" checked> Користувач
-    </label>
-    <label>
-        <input type="radio" name="role" value="admin"> Адміністратор
-    </label>
-
-    <button type="submit">Зареєструватися</button>
-</form>
-<h3>{{message}}</h3>
-<script>
-    document.getElementById('signUpForm').addEventListener('submit', function (event){
-        event.preventDefault()
-        const password = document.getElementById('password').value;
-        const repeatPassword = document.getElementById('repeatPassword').value;
-        const message =  document.getElementById('message');
-        if(password != repeatPassword){
-             document.getElementById('message').textContent = "Паролі не співпадають!";
-        } else {
-            message.textContent = "";
-            this.submit(); 
+    <title>Реєстрація</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #f5f0e6, #e8d9c4, #d6c2a8, #f0e0d0);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
 
-    })
-</script>
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 340px;
+            text-align: center;
+        }
+
+        input, select, button {
+            margin: 10px 0;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d6c2a8;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #a67c52;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8c6844;
+        }
+
+        .message {
+            color: #b94a48;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: #4b3b2f;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #a67c52;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background-color: #8c6844;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if message %}
+            <h2 class="success">{{ message }}</h2>
+            <a href="/login">Перейти до входу</a>
+        {% else %}
+            <h2>Реєстрація</h2>
+            <form method="post" id="signUpForm">
+                <input type="text" name="username" placeholder="Ім’я користувача" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" id="password" placeholder="Пароль" required>
+                <input type="password" id="repeatPassword" placeholder="Повторіть пароль" required>
+                <p id="message" class="message"></p>
+                <label>
+                    <input type="radio" name="role" value="user" checked> Користувач
+                </label>
+                <label>
+                    <input type="radio" name="role" value="admin"> Адміністратор
+                </label>
+                <button type="submit">Зареєструватися</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('signUpForm')?.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const password = document.getElementById('password').value;
+            const repeatPassword = document.getElementById('repeatPassword').value;
+            const message = document.getElementById('message');
+
+            if (password !== repeatPassword) {
+                message.textContent = "Паролі не співпадають!";
+            } else {
+                message.textContent = "";
+                this.submit();
+            }
+        });
+    </script>
 </body>
 </html>
